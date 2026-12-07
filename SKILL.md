@@ -477,8 +477,8 @@ Then print **HOW TO USE YOUR VIDEO STYLE SKILL** in the chat, written only for t
 confirmed in Step 0:
 
 1. How to install the skill in that app. Claude Code reads a skill folder from its
-   skills folder; ChatGPT takes the ZIP through its Skills page (upload from your
-   computer). Check the app's current official instructions at delivery and give
+   skills folder; ChatGPT takes the ZIP under Plugins: switch the toggle to Skills, click
+   Add, then Upload. Check the app's current official instructions at delivery and give
    only verified steps.
 2. How to open that app **in their brand folder**, so the skill can reach the assets.
    In ChatGPT: switch to Work mode and connect the folder with **+**.

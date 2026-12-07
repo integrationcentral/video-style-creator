@@ -28,7 +28,7 @@ Then open Claude Code inside your brand folder, type `/skills` to check it's lis
 
 **ChatGPT (desktop app)**
 
-Keep the ZIP zipped. In ChatGPT, open Skills, choose Add (or Create), then Upload from your computer, and pick the ZIP. Then select ChatGPT, switch the toggle to Work, click + in the message box to connect your brand folder, and say:
+Keep the ZIP zipped. In ChatGPT, go to Plugins, switch the toggle to Skills, click Add, then Upload, and pick the ZIP. Then select ChatGPT, switch the toggle to Work, click + in the message box to connect your brand folder, and say:
 
 > Use Video Style Creator to build my video style skill.
 
