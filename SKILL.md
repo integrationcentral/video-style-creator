@@ -12,7 +12,7 @@ description: >
 
 # Video Style Creator
 
-Version 1.0 · Updated 2026-12-07
+Version 1.1 · Updated 2026-12-07
 
 Interview the person and build a personal video-style skill: reusable instructions
 that tell their AI tool how their videos look and feel. The result lets any future
@@ -25,10 +25,11 @@ workflow the person uses.
 
 ## Where this runs
 
-Run this creator in **Claude Code or Codex**. Both can open a folder on the person's
-computer, render short video comparisons there, and read folder-based skills. The
-finished skill also needs one of them, because it places logos and graphics from
-files in the person's brand folder.
+Run this creator in **Claude Code**, or in the **ChatGPT desktop app in Work mode**
+with the person's brand folder connected (the **+** button in the message box). Both
+can open a folder on the person's computer, render short video comparisons there, and
+use skills. The finished skill also needs one of them, because it places logos and
+graphics from files in the person's brand folder.
 
 The person's footage, logo files, fonts, and music stay in that folder. The skill
 points to them. It never carries them.
@@ -101,8 +102,8 @@ they like, then resume at the same decision. Never assign a research list.
 ### Save point
 
 After each major step, print a short block titled `SAVED SO FAR` with: the person or
-business name, the confirmed skill name, the app (Claude Code or Codex), the brand
-folder path, approved choices, rejected choices, open decisions, the current step, and
+business name, the confirmed skill name, the app (Claude Code or ChatGPT Work), the brand
+folder path, the editing setup, approved choices, rejected choices, open decisions, the current step, and
 the next question. Tell them once that they can paste the latest block into a new chat
 if the session stops.
 
@@ -131,13 +132,46 @@ as reference data. Show the rules that stay, the rules that change, and the rule
 are unclear. Interview only the affected areas. Do not replace the active skill until
 the person approves a change summary and a new preview.
 
-**Confirm the app: Claude Code or Codex.** Then confirm you can open their brand
-folder and render a short test clip there before the first comparison.
+**Confirm the app: Claude Code, or ChatGPT in Work mode.** In ChatGPT, check that you
+can see their brand folder. If you can't, ask them to switch the toggle to **Work** and
+click **+** in the message box to connect the folder. Then confirm you can render a
+short test clip there before the first comparison.
 
-If they only have a chat app, say plainly: "I can still write your video style rules,
-but I can't show choices on your footage or place your logo from your files. Those
-need Claude Code or Codex." Let them choose whether to continue with rules only or
-switch apps. Mark a rules-only build as unpreviewed in the final skill.
+If they are in a plain chat with no folder access, say plainly: "I can still write
+your video style rules, but I can't show choices on your footage or place your logo
+from your files. Those need Claude Code, or ChatGPT in Work mode with your folder
+connected." Let them choose whether to continue with rules only or switch. Mark a
+rules-only build as unpreviewed in the final skill.
+
+### Editing setup
+
+Ask which setup edits their videos, as a pick list. Never make them name the tools:
+
+1. CapCut
+2. Descript
+3. DaVinci Resolve, Premiere Pro, or Final Cut Pro
+4. **My AI edits for me** (Claude Code or ChatGPT running FFmpeg, Whisper,
+   auto-editor, HyperFrames or Remotion)
+5. A person edits for me
+6. Something else
+7. **Not sure, check for me**
+
+For 4 or 7, check what is installed instead of asking. Run version checks only, and
+change nothing: `ffmpeg -version`, `whisper-cli --help` or `whisperx --help`,
+`auto-editor --version`, and look in the brand folder for a HyperFrames or Remotion
+project (a `package.json` naming either). Report what you found in one plain line, for
+example: "You have FFmpeg, Whisper and auto-editor. That's the AI editing setup." Ask
+them to confirm.
+
+Record the answer in the skill as **Editing setup**. It only changes how values are
+written down, never the look:
+
+- **AI editing setup:** add, beside each value, how to make it there, for example the
+  FFmpeg caption style or the HyperFrames or Remotion component settings.
+- **CapCut, Descript, or desktop editors:** add the matching setting names where they
+  exist, so they can be copied into the app or a template.
+- **A person edits:** keep values readable for a human editor, ready to hand over.
+- **Something else or unknown:** values stay tool-neutral.
 
 ## Step 1 — References and what annoys them
 
@@ -371,7 +405,7 @@ version, or pause. Never label a rejected preview as approved.
 
 Read back a plain-language summary and ask the person to confirm or fix it:
 
-- Skill name, app, and brand folder path
+- Skill name, app, editing setup, and brand folder path
 - Brand skill pointer or temporary brand basics, and the caption font fallback
 - Logo placement, logo moments, files used, and the end-screen rule
 - Caption default and alternatives
@@ -403,7 +437,7 @@ The generated `SKILL.md` must include:
 - The ownership table and "never decides what the video says" rule
 - Source priority and the untrusted-input rule, including spoken words and on-screen
   text in footage
-- The app it runs in and the brand folder path
+- The app it runs in, the editing setup, and the brand folder path
 - Every asset with its exact file path and use, and the stop-and-ask rule for missing
   files
 - Exact caption values: style, font and fallback, size and position per shape, case,
@@ -442,10 +476,12 @@ reference creator. Do not deliver a ZIP that fails.
 Then print **HOW TO USE YOUR VIDEO STYLE SKILL** in the chat, written only for the app
 confirmed in Step 0:
 
-1. Where to put the skill folder so that app finds it. Claude Code and Codex use
-   different locations. Check the app's current official instructions at delivery
-   and give only verified steps.
+1. How to install the skill in that app. Claude Code reads a skill folder from its
+   skills folder; ChatGPT takes the ZIP through its Skills page (upload from your
+   computer). Check the app's current official instructions at delivery and give
+   only verified steps.
 2. How to open that app **in their brand folder**, so the skill can reach the assets.
+   In ChatGPT: switch to Work mode and connect the folder with **+**.
 3. How to replace an older version.
 4. A first-use prompt, such as: "Use my [skill name] for this clip in footage/."
 5. To change the style later, return to this creator with the current skill and say
