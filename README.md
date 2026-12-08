@@ -6,6 +6,14 @@ It sets a branded look. It does not cut, clean up, or export video.
 
 ## Install
 
+**Claude (easiest, Mac or Windows).** Open the Claude desktop app, click **Code**, choose your brand folder with **Open folder…**, and say:
+
+> Install the video-style-creator skill from github.com/integrationcentral/video-style-creator as a personal skill, so it works in any folder. Then check that FFmpeg and Python are installed, and install anything missing.
+
+Click **Allow** as it works, then start a new session in the same folder.
+
+### Manual install
+
 Download the latest ZIP:
 
 https://github.com/integrationcentral/video-style-creator/releases/latest/download/video-style-creator.zip
@@ -26,7 +34,7 @@ Expand-Archive "$HOME\Downloads\video-style-creator.zip" -DestinationPath "$HOME
 
 Then open Claude Code inside your brand folder, type `/skills` to check it's listed, and say the prompt below.
 
-**ChatGPT (desktop app)**
+### ChatGPT (desktop app)
 
 Keep the ZIP zipped. In ChatGPT, go to Plugins, switch the toggle to Skills, click Add, then Upload, and pick the ZIP. Then select ChatGPT, switch the toggle to Work, click + in the message box to connect your brand folder, and say:
 
